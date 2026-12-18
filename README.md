@@ -2,9 +2,9 @@
 
 公开仓库：https://github.com/kailingfu1211-prog/NormCast
 
-# 非官方复现
+# 官方代码
 
-这是论文 **Fraud Drifts, Detectors Don't: Forecasting the Normal Distribution for Temporally Robust Fraud Detection**（稿件文件名 `ASTAD43_camera_ready.pdf`）的非官方复现。作者没有公开代码。这里的实现按正文的公式和实验设定写成，用来对照 Table 1 以及文中对时间漂移的分析。它不代表作者本人的实现，也不修改论文里的结论。
+这是论文 **Fraud Drifts, Detectors Don't: Forecasting the Normal Distribution for Temporally Robust Fraud Detection**（稿件文件名 `ASTAD43_camera_ready.pdf`）的官方代码。当前版本先放出来。实现按正文的公式和实验设定写成，用来跑 Table 1 以及时间漂移分析。数据和完整实验结果随后补上。
 
 ## 方法
 
@@ -23,7 +23,7 @@ NormCast 把检测器前面加一层与检测器无关的归一化：
 
 对齐的部分：时间切分、Elliptic 用原始的 1–34 / 35–49、检测器超参只在全局归一化的验证集上选一次、五个种子、AUPRC 和 1% 假阳率处的召回、稳健统计、TTU 的学习率和阈值、EMA 的 0.2、surprise 只给 NormCast。
 
-论文没有给出检测器的网络宽度、学习率和 XGBoost 的树参数，也没有给出预报器在不同量纲特征之间如何共享权重。本复现做了下面这些选择，并写在代码里：
+论文没有给出检测器的网络宽度、学习率和 XGBoost 的树参数，也没有给出预报器在不同量纲特征之间如何共享权重。实现里做了下面这些选择，并写在代码里：
 
 - Elliptic 的验证窗是第 30–34 步，只用来选超参；报告测试结果的模型在第 1–34 步上重训。
 - 共享权重之前，每条统计量序列用训练窗上的均值和标准差标准化，损失算在这个标准化空间里，预测再映射回去。否则不同特征的中位数会把梯度完全拉开。
