@@ -630,7 +630,7 @@ def load_dataset(name, root):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Unofficial NormCast reproduction")
+    parser = argparse.ArgumentParser(description="NormCast official code")
     parser.add_argument("--dataset", default="elliptic", choices=["elliptic", "dgraph", "ieee", "synthetic"])
     parser.add_argument("--data-root", default="data")
     parser.add_argument("--out", default="results")
